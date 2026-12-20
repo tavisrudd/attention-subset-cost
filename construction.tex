@@ -1,10 +1,11 @@
 \section{Building the summary and checking its cost}\label{sec:cost}
+\ReaderFocus{thm:stream}%
 
 The upper bound can keep its weights rational. This matters when
 a small list of originals would otherwise conceal an ever growing
 denominator.
 
-\begin{theorem}\label{thm:bits}
+\begin{theorem}[Bit cost of a one-pass construction]\label{thm:bits}\uses{sec:finished, thm:finished, sec:2.1}
 Let $p$ be supplied. Suppose the keys, values and positive masses
 are dyadic with at most $b$ bits each for integer and fractional
 parts, apart from signs. For fixed $h,d$, one pass suffices to
@@ -14,7 +15,7 @@ The tied version uses $M_{p+1}$ throughout and error at most
 $2\delta_p$. Construction takes $N\,\mathrm{poly}(p,b,\log(2N))$
 bit operations and $\mathrm{poly}(p,b,\log(2N))$ working bits.
 These costs exclude answering a query.
-\end{theorem}
+\end{theorem}\uses{sec:2.1, sec:3.1}
 
 \begin{proof}
 Scale moment columns by $2^{(p+1)b}$ and masses by $2^b$.
@@ -61,7 +62,7 @@ error. In the tied case the key moments suffice without this final
 reduction.
 \end{proof}
 
-\subsection{A million records and two questions}
+\subsection{A million records and two questions}\label{sec:4.1}\uses{thm:bits, sec:2.1}
 
 An auditor has a completed retrieval log. Record $i$ has a score
 $x_i$ and a binary flag $v_i$ indicating disputed support for a

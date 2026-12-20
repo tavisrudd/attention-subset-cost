@@ -1,4 +1,5 @@
 \section{What must survive until the end?}\label{sec:stream}
+\ReaderPartOf{thm:stream}%
 
 An input of known length $N$ now arrives in order, with positive
 unnormalized masses. An arriving token can be inspected before the
@@ -9,7 +10,7 @@ Side information is unrestricted. A policy may even know the entire
 prefix when deciding which of its tokens to retain. Only its final
 reweighted answer is tested, simultaneously on the query ball.
 
-\begin{theorem}\label{thm:stream}
+\begin{theorem}[Asymptotic slot requirement in a stream]\label{thm:stream}\uses{thm:finished}
 In the unrestricted value model of Theorem~\ref{thm:finished},
 the least hard cap for a deterministic policy is
 \[
@@ -21,9 +22,11 @@ For tied values the leading expression is $(1+o(1))\min(N,R)$
 even for any positive success requirement. The estimates are uniform
 in $N$ as $\varepsilon\downarrow0$. A single heavy last token is
 allowed in the lower bound.
-\end{theorem}
+\end{theorem}\ReaderCites{heyu}
+\ReaderPlate{6}%
 
-\subsection{Why a denominator can matter}
+\subsection{Why a denominator can matter}\label{sec:3.1}
+\ReaderPlate{3}%
 
 Suppose the prefix is followed by a token of key zero, mass one
 and value $a$ or $b$, with $a\ne b$. With prefix sums $V,Z$ the
@@ -48,7 +51,8 @@ For tied values the $M_{p+1}$ scalar rows already do both jobs.
 Use $p_+$ from Theorem~\ref{thm:finished}. The tied lower bound
 holds even with the full input in hand.
 
-\subsection{Two grids that a low-degree polynomial separates}
+\subsection{Two grids that a low-degree polynomial separates}\label{sec:3.2}
+\ReaderPlate{4}%
 
 The prefix will have $d+1$ labels. For each label there is an
 ending that forces every type outside that label to survive. Two
@@ -100,7 +104,7 @@ since each coordinate of $Y(x+x')$ is at most $1+e^{B/\sqrt h}$.
 Using this second bound on a small remainder will save a factor
 of order $\exp(p\log p)$.
 
-\subsection{One ending forces all but one label}
+\subsection{One ending forces all but one label}\label{sec:3.3}
 
 Give grid A label $v_0=0$. Make $d$ copies of grid B with
 labels $v_j=e_j/4$ for $1\le j\le d$. For $N>1$ present any
@@ -168,7 +172,8 @@ on the suffix and selects just $j$, so its cardinal tests need
 no interference estimate. Thus success forces every prefix type
 except possibly those of label $l$ to have survived.
 
-\subsection{The ending is fixed before the coins}
+\subsection{The ending is fixed before the coins}\label{sec:3.4}
+\ReaderPlate{5}%
 
 Take all $d+1$ endings and couple the runs by using one random tape.
 Every pair of distinct endings together requires the entire prefix
@@ -182,7 +187,7 @@ holds for some fixed $\xi>0$. The lower count just proved is
 $\min(N-1,(d+1)(M_{p_-}-1))$. For $N\le1+dM_{p_-}$ the finished
 example already forces all $N$ slots, and above that threshold
 the additive losses are negligible uniformly. Letting $\eta$
-decrease to zero proves Theorem~\ref{thm:stream}.
+decrease to zero proves Theorem~\ref{thm:stream}.\proves{thm:stream}\uses{thm:finished, sec:2.1, eq:newton, sec:2.4, eq:test}
 
 \paragraph{When masses must be equal.}
 For a sufficient length condition take
@@ -195,7 +200,7 @@ $H=N/(rb)-1$ between $H_0$ and $2H_0+1$. Combining copies
 preserves every estimate above. The leading streaming cost therefore
 persists in this regime. This gives no necessary length threshold.
 
-\subsection{A finite control with a heavy ending}
+\subsection{A finite control with a heavy ending}\label{sec:3.5}\uses{thm:seven-tokens}
 
 Is the seven-token choice special to unit masses? Keep the six
 ordinary keys, take their values as $e_i/3$, and let the last token

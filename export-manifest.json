@@ -1,6 +1,6 @@
 {
-  "content_sha256": "8f0beaaaab25ef1b96dafa677b56eeef5ab369fbcc8ba7e6628f0caceef3ac83",
-  "excluded_path_count": 0,
+  "content_sha256": "0152a9333148fc86d916f1839bfb7fc3f440300c9b369d93653937ffb6d213aa",
+  "excluded_path_count": 3,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
   "files": [
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "72aa0cf4b3f8c7d4079f4935224bad68ae09c46a535c84a70ef300cc22a8a17e",
+      "sha256": "ad04120cafbff13e34dc7d1f5075d4a2a4c5645cb9593d5b7d14139f10a93923",
       "source_blob": null
     },
     {
@@ -65,13 +65,13 @@
       "source_blob": "497cb4a5b6501e9b311dd2c053b4b9010af25c21"
     },
     {
-      "bytes": 9496,
+      "bytes": 9663,
       "mode": "100644",
       "path": "construction.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "5f29dd1c26647bbffb07236913dc47fa01080fc0f59254347502794006dffbad",
-      "source_blob": "3ea6de259884db5d448445d9b567d250119b2732"
+      "sha256": "5efd7de43d262b4e1124133d91f9b816c4d17ae41f30db11eedf7fbfe13d1347",
+      "source_blob": "cc09dcbdd0cfd36d288c30c4612d33bd2cbd1834"
     },
     {
       "bytes": 470,
@@ -83,13 +83,13 @@
       "source_blob": "87846308856d7fe1d57cc1c5decb50f33e04d16b"
     },
     {
-      "bytes": 7122,
+      "bytes": 7332,
       "mode": "100644",
       "path": "finished.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "a2aa3fb651ad378b265573e74bee1b14f342eba8570f53e964569fbd49d75dc4",
-      "source_blob": "24f84a4496d95f48483efc0edc924734aa5bee8f"
+      "sha256": "dde696395b0fa48be45e9a5f8b7aefb5990d28ab9ddb088ff254a78c25fa10e2",
+      "source_blob": "eb190f4dbbc31524bf81d2fbafaab7d9de4098eb"
     },
     {
       "bytes": 567,
@@ -110,49 +110,58 @@
       "source_blob": "d714db96732ee20b4e8d7687b70c871458326634"
     },
     {
-      "bytes": 11108,
+      "bytes": 11323,
       "mode": "100644",
       "path": "game.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "ca384392c3bc8b90d86702c47018aa954c80b5ae07bde2659cee3d23cd3d35cd",
-      "source_blob": "3dd681533c5f2d7483da7eb1a8e41405b68f1c0f"
+      "sha256": "e047da95876d79905b02e566724c168c67aa5415b62205b93a0d0b584a01fabd",
+      "source_blob": "ebcb7b302192feb3368d65c68e7c8b7ffaad73d9"
     },
     {
-      "bytes": 295379,
+      "bytes": 295669,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "9e5358340e3e174cb0e483dbb4314bcf4e87d9b871e2f2731dc2d4c288fda36a",
-      "source_blob": "1da291cfa7454efeeb5fec31cbd80f48cd08ea31"
+      "sha256": "e2e1609d985cf605619b2b13a1ab2ea6a44be5d498984966867e38b9d5eefc41",
+      "source_blob": "eaa8562d65daacfa4a579d367e69dc16ad164c2f"
     },
     {
-      "bytes": 6258,
+      "bytes": 6416,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "cff9bf1bf700d48a36b164d74f796c531623b7816aaacab04f16733842739893",
-      "source_blob": "0f7f191095208b18d7fbd389939222e697259513"
+      "sha256": "95124c0c1c468b7b09154f08dd0807cb69780301af40b0d41dba5fbd88a3fe95",
+      "source_blob": "894b1ff2e8474d7d9588526add5a02f9b02dafd6"
     },
     {
-      "bytes": 22974,
+      "bytes": 24953,
       "mode": "100644",
       "path": "notation/symbols.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "9f4562d8bb7d96ac082b16df815dcf47550384582e1f3925828408d15d9e01cc",
-      "source_blob": "1a034fd02cf76f304860ade31927c1fe12032b13"
+      "sha256": "78eea570c5e39c2eb00cc3350e780304b26f58b3485e52881e97b341b010230f",
+      "source_blob": "23b9006616b477666b514f6b4901753a0ff7ad3a"
     },
     {
-      "bytes": 10989,
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 11336,
       "mode": "100644",
       "path": "stream.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "a68f225c288622038968be6c56e924649a3fb5dc2afe08ce01b741bf0ada7f69",
-      "source_blob": "3563e17a34cdf4eadcd2f73dc56588688b6cd8fb"
+      "sha256": "8bf63a6e891ad3e49e792ed36972babe79638ef09305fafda8f98064b0d67f6e",
+      "source_blob": "63632bd56936215b77bf02531d73523eb990bc1b"
     },
     {
       "bytes": 1064,
@@ -164,13 +173,13 @@
       "source_blob": "8247d2d3ad0fedc0bf4d1bbe8ef6d08e21e7fe0b"
     },
     {
-      "bytes": 150428,
+      "bytes": 152040,
       "mode": "100644",
       "path": "visual_proof/pages/page-1.png",
       "rewrites": [],
       "role": "figure",
-      "sha256": "4320953df5b8058be425105b65342bd95845dc8440edaa827dd3440124de4173",
-      "source_blob": "ac82f7a4054d1aa32cb4ad04c7964657db8ed896"
+      "sha256": "2cb7d67471b4dc545914d251eb359ed7977c6a1f5be7a983c7f1c10b99ccdd9e",
+      "source_blob": "5cf39d63d7f1b4505a9472aa92a88fcd58322eba"
     },
     {
       "bytes": 263218,
@@ -227,22 +236,22 @@
       "source_blob": "20002bc8f3b9fca7fcb43c27151d42403a7ba69d"
     },
     {
-      "bytes": 703684,
+      "bytes": 703686,
       "mode": "100644",
       "path": "visual_proof/support.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "fb5d2fe4f19ec98a9a85a22bc815f7174751fbfb3001714b235f54c15f20277d",
-      "source_blob": "0956eff2919f3ea3b619e7576e9b6e1c1b343a73"
+      "sha256": "cdacb3b584de23461d63c369b1155bc9ab660ff2dbe241fa2bca8a16c35b317d",
+      "source_blob": "a9d9073b055ad2db350e548dc53e88f9b799a194"
     },
     {
-      "bytes": 19925,
+      "bytes": 19987,
       "mode": "100644",
       "path": "visual_proof/support.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "b665cdebbe0481941e9982501bcec0d6ff283d12c6389ad899ca6cff508e1ba1",
-      "source_blob": "c1a9f347cf2902b779f859868df3359e3de45c3e"
+      "sha256": "9011dcba49e3b2947e7f31ff8be2460ca7b7247f5308d08e1652b3aa90181447",
+      "source_blob": "da65fca21dba7c932855da84a08ba94854230000"
     }
   ],
   "github": "tavisrudd/attention-subset-cost",

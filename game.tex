@@ -1,4 +1,5 @@
 \section{Which pair can the cache lose?}\label{sec:game}
+\ReaderFocus{thm:seven-tokens}%
 
 Take a stream with equal masses. Six tokens form three pairs. You have five slots.
 Each pair carries the same attention mass at every query.
@@ -36,7 +37,7 @@ It may store arbitrary auxiliary information and refit all the
 weights after seeing the ending. Eviction permanently removes a
 token from consideration for the final summary.
 
-\begin{theorem}\label{thm:seven-tokens}
+\begin{theorem}[Slots needed for seven tokens]\label{thm:seven-tokens}
 For each ending the minimum final support is five. If the special
 token arrives last and the ordinary order is common to the three
 endings, six slots are necessary and sufficient for a deterministic
@@ -47,6 +48,7 @@ Under a uniform random permutation of all seven tokens independent
 of the ending, the optimal five-slot guarantee is \(20/21\).
 A deterministic policy attains it.
 \end{theorem}
+\ReaderPlate{1}%
 
 To see what information is missing at the sixth arrival, put
 \(t=e^u+e^{-u}\). Deleting any whole pair removes exactly
@@ -168,7 +170,7 @@ special token, omit the pair of the first arrival. Conditional on
 this event the pair is uniform, giving equality for each ending.
 \end{proof}
 
-\subsection{Sharing slots across requests}
+\subsection{Sharing slots across requests}\label{sec:1.1}
 \setlength{\parskip}{2pt}
 
 \emph{For the general bound, skip to Section~\ref{sec:finished}.}
@@ -180,7 +182,7 @@ order. The endings are fixed jointly in advance and hidden until
 arrival. Charge a shared cap $M$ after each arrival. Every final
 summary stays resident, including those that fail the uniform tolerance.
 
-\begin{theorem}\label{thm:shared-slots}
+\begin{theorem}[Optimal failure probabilities with shared slots]\label{thm:shared-slots}\uses{thm:seven-tokens}
 Let \(H\ge 1\), \(5H\le M\le 6H\) and \(0\le s\le H\) be integers.
 Put \(b=6H-M\) and \(k_z=\max\{0,\lceil(b-6z)/2\rceil\}\).
 Among randomized policies, the optimal worst-case probability of
@@ -237,7 +239,7 @@ alone. The final count is \(5H-4z\le M\), so both peaks fit.
 For every fixed vector of endings the failures consist of the last
 \(z\) requests and exactly the independent hits among the \(k_z\)
 omissions. This attains \eqref{eq:shared-probability}. Taking
-\(z=\lceil b/6\rceil\) and \(k_z=0\) gives the deterministic bound.
+\(z=\lceil b/6\rceil\) and \(k_z=0\) gives the deterministic bound.\proves{thm:shared-slots}\uses{thm:seven-tokens}
 \end{proof}
 
 At \(M=5H\), requiring every request to pass forces \(z=0\).

@@ -1,156 +1,161 @@
 % Shared parameters
 \ReaderSymbol{paper-start}{N}
   {Input length}{Positive integer}
-  {The input contains $N$ original tokens.}
-  {Identical tokens can occupy different positions.}
+  {The number $N\ge1$ of tokens in the input. A token is a key with its value.}
+  {}
   {sec:finished}
 \ReaderSymbol{paper-start}{h}
   {Key dimension}{Positive integer}
-  {Keys and queries have $h$ coordinates.}
-  {Fixed as the error tends to zero.}
+  {The dimension $h\ge1$ of the space of keys and queries. It stays fixed in the asymptotic statements.}
+  {}
   {sec:finished}
 \ReaderSymbol{paper-start}{d}
   {Value dimension}{Positive integer}
-  {An attention answer has $d$ coordinates.}
-  {The tied model uses the key itself as the value.}
+  {The dimension $d\ge1$ of the space of values. It stays fixed in the asymptotic statements.}
+  {}
   {sec:finished}
 \ReaderSymbol{paper-start}{\varepsilon}
   {Uniform tolerance}{Positive real}
-  {One summary must attain this Euclidean error bound for every allowed query.}
-  {The asymptotic counts concern small positive tolerances.}
+  {The permitted error, measured as the supremum over the query ball of the Euclidean norm of the difference between two answers.}
+  {}
   {sec:finished}
 \ReaderSymbol{paper-start}{L}
   {Logarithmic accuracy}{Real number}
-  {The natural logarithm of $1/\varepsilon$.}
-  {It grows as the tolerance shrinks.}
+  {The natural logarithm $L=\log(1/\varepsilon)$.}
+  {}
   {thm:finished}
 \ReaderSymbol{paper-start}{R}
-  {Leading monomial count}{Asymptotic scale}
-  {At fixed key dimension this is $(L/\log L)^h/h!$.}
-  {The available input length caps the support count.}
+  {Leading monomial count}{Positive real}
+  {The number $R=(L/\log L)^h/h!$ with $L=\log(1/\varepsilon)$.}
+  {}
   {thm:finished}
 \ReaderSymbol{sec:finished}{B}
   {Query radius}{Positive real}
-  {The query ball has Euclidean radius $B$.}
-  {Fixed throughout the asymptotics.}
+  {The radius $B>0$ of the Euclidean ball of queries. It stays fixed in the asymptotic statements.}
+  {}
   {sec:finished}
 
 % Seven original tokens
 \ReaderSymbol{sec:game}{e_i}
   {Coordinate vector}{Unit vector}
-  {Pair $i$ points along coordinate $i$ in three dimensions.}
-  {The coordinates here start at zero.}
+  {Coordinate vector $i$ of $\mathbb R^3$, for $i=0,1,2$. Both tokens of pair $i$ have the value $e_i/32$.}
+  {}
   {sec:game}
 \ReaderAlias{sec:game}{e_i}{e_0,e_1,e_2}
 \ReaderSymbol{sec:game}{c}
-  {Ending vector}{Scaled value}
-  {The last token carries $c/32$ for a cyclic permutation of $(20,-19,0)$.}
-  {The ending is chosen before the random bits.}
+  {Ending vector}{Vector in $\mathbb R^3$}
+  {A cyclic permutation of $(20,-19,0)$. The special token has the value $c/32$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{c_i}
   {Ending coordinate}{Scalar}
-  {The component of the scaled ending along pair $i$.}
-  {It sets the adjustment to both weights in the pair.}
+  {Coordinate $i$ of the vector $c$, for $i=0,1,2$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{w_j}
   {Retained weight}{Nonnegative scalar}
-  {The summary assigns this weight to original token $j$.}
-  {At least one weight must be positive.}
+  {The nonnegative weight that a summary gives to the retained token $j$. At least one weight is positive.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{k_j}
   {Token key}{Scalar}
-  {An ordinary key is a sign and the special key is zero.}
-  {Keys stay attached to their original values.}
+  {The key of the retained token $j$. It is $-1$ or $1$ for the tokens of the pairs and $0$ for the special token.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{v_j}
   {Token value}{Vector}
-  {The original value at token $j$ enters the weighted numerator.}
-  {The special token reveals the ending.}
+  {The value in $\mathbb R^3$ of the retained token $j$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{A_w}
   {Summary answer}{Vector function}
-  {The weighted average using masses $w_j e^{u k_j}$.}
-  {One set of weights must work on the entire interval.}
+  {The answer of a summary with weights $w_j$, $A_w(u)=\sum_jw_je^{uk_j}v_j\big/\sum_jw_je^{uk_j}$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{A}
   {Full answer}{Vector function}
-  {All seven original tokens have unit weights.}
-  {The tolerance before scaling is $1/8000$.}
+  {The answer $A(u)$ computed from all seven tokens with mass one each.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{u}
   {Query}{Real number}
-  {The query tilts the mass of each ordinary sign by an exponential.}
-  {Its absolute value is at most $\log(6/5)$.}
+  {A real query with $|u|\le\log(6/5)$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{t}
   {Pair mass}{Scalar}
-  {The two signs together contribute $e^u+e^{-u}$ before normalization.}
-  {It ranges from $2$ to $61/30$.}
+  {The number $t=e^u+e^{-u}$, which is the mass of one pair at the query $u$. It satisfies $2\le t\le61/30$.}
+  {}
   {sec:game}
 \ReaderSymbol{sec:game}{a}
   {Scaled answer}{Vector function}
-  {The full answer multiplied by $32$ depends only on pair mass $t$.}
-  {Scaling also multiplies the error budget by $32$.}
-  {sec:game}
+  {The full answer times $32$ as a function of $t$, $a(t)=(c+t\mathbf 1)/(1+3t)$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:game}{s}
   {Midpoint}{Scalar}
-  {At $s=121/60$ the reweighting preserves the answer exactly.}
-  {This is the midpoint of the pair mass interval.}
-  {sec:game}
+  {The midpoint $s=121/60$ of the interval $2\le t\le61/30$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:game}{\rho}
   {Weight adjustment}{Real parameter}
-  {Use $1+\rho s$ on the special token and $1-\rho c_i$ on pair $i$.}
-  {Two choices drop different pairs after relabelling.}
-  {sec:game}
+  {A real parameter of the new weights, $1+\rho s$ for the special token and $1-\rho c_i$ for each token of pair $i$. The proof uses $1/20$ and $-1/19$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:game}{w}
   {Special weight}{Normalized mass}
-  {The share assigned to the special token when all weights sum to one.}
-  {The endpoint test uses $w>1/9$.}
-  {sec:game}
+  {The weight of the special token after the weights of the summary are normalized to sum to one.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:game}{f}
   {Third coordinate test}{Linear functional}
-  {Reads coordinate two of the scaled vector.}
-  {Vanishing on the ending isolates pair two.}
-  {sec:game}
+  {The linear form $f(x)=x_2$ on $\mathbb R^3$. It vanishes at $c=(20,-19,0)$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:game}{g}
   {Combined coordinate test}{Linear functional}
-  {Weights coordinates zero and one by $19/39$ and $20/39$.}
-  {It also vanishes on the relabelled ending.}
-  {sec:game}
+  {The linear form $g(x)=(19x_0+20x_1)/39$ on $\mathbb R^3$. It vanishes at $c=(20,-19,0)$.}
+  {}
+  {proof-thm:seven-tokens}
+\ReaderSymbol{sec:game}{\mathbf 1}
+  {All-ones vector}{Vector in $\mathbb R^3$}
+  {The vector $(1,1,1)$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{sec:1.1}{H}
   {Requests}{Positive integer}
-  {The server handles $H$ labelled streams.}
-  {Requests share slots but each retains its own tokens.}
-  {thm:shared-slots}
+  {The number $H\ge1$ of labelled requests. Each has its own seven tokens and its own ending.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:1.1}{M}
   {Shared capacity}{Integer}
-  {The server can retain at most $M$ tokens after each arrival.}
-  {The theorem treats $5H\le M\le6H$.}
-  {thm:shared-slots}
+  {The largest number of tokens that all requests together may hold after any arrival, with $5H\le M\le6H$.}
+  {}
+  {sec:1.1}
 \ReaderSymbol{sec:1.1}{s}
   {Failure budget}{Integer}
-  {At most $s$ requests may fail the accuracy test.}
-  {The probability is evaluated against fixed endings.}
+  {The number of failed requests that is allowed, $0\le s\le H$.}
+  {}
   {thm:shared-slots}
 \ReaderSymbol{sec:1.1}{b}
   {Initial shortfall}{Integer}
-  {The ordinary tokens exceed capacity by $6H-M$ slots.}
-  {Sacrificing one entire request can free six slots.}
+  {The number $b=6H-M$ of ordinary tokens that do not fit into the slots.}
+  {}
   {thm:shared-slots}
 \ReaderSymbol{sec:1.1}{z}
   {Sacrificed requests}{Integer}
-  {The policy allows $z$ certain failures to free capacity.}
-  {The maximum ranges from zero through the failure budget.}
+  {A number of requests that are certain to fail. The maximum in the theorem runs over $0\le z\le s$. In the proof of the bound it is the number of requests that have lost three or more ordinary tokens.}
+  {}
   {thm:shared-slots}
 \ReaderSymbol{sec:1.1}{k_z}
-  {Requests still at risk}{Integer}
-  {After the sacrifices each vulnerable request can save two more slots.}
-  {The required number is the positive part of the ceiling of $(b-6z)/2$.}
+  {Requests still at risk}{Nonnegative integer}
+  {The number $k_z=\max\{0,\lceil(b-6z)/2\rceil\}$. It is the least number of further requests that must have lost a token.}
+  {}
   {thm:shared-slots}
 \ReaderSymbol{sec:1.1}{j}
-  {Additional failures}{Binomial index}
-  {Counts failed requests among the $k_z$ vulnerable ones.}
-  {The sum stops when $j+z$ exceeds the budget.}
+  {Additional failures}{Nonnegative integer}
+  {The number of failures among the $k_z$ requests that have lost a token but are not certain to fail.}
+  {}
   {eq:shared-probability}
 
 % Finished inputs
@@ -162,164 +167,177 @@
 \ReaderUse{sec:finished}{paper-start}{R}
 \ReaderSymbol{sec:finished}{x_i}
   {Original key}{Vector}
-  {Token $i$ has a key in the Euclidean unit ball.}
-  {The same key enters both exponential sums.}
+  {The key of token $i$, a vector in the Euclidean unit ball of $\mathbb R^h$.}
+  {}
   {sec:finished}
 \ReaderAlias{sec:finished}{x_i}{x_j}
 \ReaderSymbol{sec:finished}{v_i}
   {Original value}{Vector}
-  {The values have diameter at most one in the general model.}
-  {Tied values equal their keys and allow diameter two.}
+  {The value of token $i$, a vector in $\mathbb R^d$. The values have diameter at most one. In the tied model $v_i=x_i$ and the diameter is at most two.}
+  {}
   {sec:finished}
 \ReaderAlias{sec:finished}{v_i}{v_j}
 \ReaderSymbol{sec:finished}{\rho}
   {Input masses}{Probability vector}
-  {Normalize all positive input masses to sum to one.}
-  {Normalization preserves the answer.}
+  {The probability vector of the input masses, normalized to sum to one. All entries $\rho_i$ are positive.}
+  {}
   {sec:finished}
 \ReaderAlias{sec:finished}{\rho}{\rho_i}
 \ReaderSymbol{sec:finished}{\nu}
   {Summary masses}{Probability vector}
-  {Reweight original tokens and assign zero to discarded ones.}
-  {The support counts the positive entries.}
+  {The probability vector of the summary on the same tokens. Entries $\nu_j$ may be zero.}
+  {}
   {sec:finished}
 \ReaderAlias{sec:finished}{\nu}{\nu_j}
 \ReaderSymbol{sec:finished}{u}
   {Query}{Vector}
-  {The inner product with a key determines its exponential tilt.}
-  {All queries of norm at most $B$ are tested.}
+  {A query, a vector in $\mathbb R^h$ with $\|u\|\le B$.}
+  {}
   {sec:finished}
 \ReaderSymbol{sec:finished}{Z_\rho}
   {Normalizer}{Scalar function}
-  {Sum the exponentially tilted token masses.}
-  {The subscript selects input or summary weights.}
+  {The sum $Z_\rho(u)=\sum_i\rho_ie^{u\cdot x_i}$. The subscript names the probability vector. Without a subscript, $Z$ stands for either of the two sums.}
+  {}
   {sec:finished}
+\ReaderAlias{sec:finished}{Z_\rho}{Z}
 \ReaderAlias{sec:finished}{Z_\rho}{Z_\nu}
 \ReaderSymbol{sec:finished}{V_\rho}
   {Numerator}{Vector function}
-  {Sum the original values with their exponentially tilted masses.}
-  {Dividing by the normalizer gives the answer.}
+  {The sum $V_\rho(u)=\sum_i\rho_iv_ie^{u\cdot x_i}$.}
+  {}
   {sec:finished}
 \ReaderSymbol{sec:finished}{A_\rho}
   {Attention answer}{Vector function}
-  {The numerator divided by the normalizer.}
-  {The subscript specifies the mass vector.}
+  {The ratio $A_\rho(u)=V_\rho(u)/Z_\rho(u)$. The subscript names the probability vector.}
+  {}
   {sec:finished}
 \ReaderAlias{sec:finished}{A_\rho}{A_\nu}
 \ReaderSymbol{sec:finished}{S_N}
   {Worst support}{Integer function}
-  {For each input minimize support at tolerance $\varepsilon$, then take the worst input of length $N$.}
-  {All tokens are available before selection.}
+  {The value $S_N(\varepsilon)$ is the maximum, over all inputs with $N$ tokens, of the least number of positive entries of a summary $\nu$ with error at most $\varepsilon$.}
+  {}
   {sec:finished}
 \ReaderSymbol{sec:finished}{p}
   {Matching order}{Nonnegative integer}
-  {Match all output derivatives at zero through total order $p$.}
-  {Order zero includes the answer itself.}
+  {The total order $p\ge0$ through which all derivatives of the two answers at zero agree, the value included. In the lower bound for small error it is the degree $p\ge1$ of the lattice of keys $x_\alpha$.}
+  {}
   {thm:finished}
 \ReaderSymbol{sec:finished}{M_p}
-  {Monomial count}{Integer}
-  {There are $\binom{h+p}{h}$ monomials of total degree at most $p$.}
-  {The constant monomial is included.}
+  {Monomial count}{Positive integer}
+  {The number $M_p=\binom{h+p}h$ of monomials of degree at most $p$ in $h$ variables.}
+  {}
   {thm:finished}
 \ReaderAlias{sec:finished}{M_p}{M_{p+1}}
 \ReaderSymbol{sec:finished}{H}
   {Cleared error}{Vector function}
-  {Multiply the difference between answers by both normalizers.}
-  {Vanishing through order $p$ becomes linear in the summary weights.}
+  {The function $H(u)=\sum_{i,j}\rho_i\nu_j(v_i-v_j)e^{u\cdot(x_i+x_j)}$, which is $(A_\rho-A_\nu)Z_\rho Z_\nu$.}
+  {}
   {sec:2.1}
 \ReaderSymbol{sec:finished}{\alpha}
   {Multi-index}{Integer tuple}
-  {Nonnegative exponents index monomials and derivatives by total order.}
-  {The total order is the sum of the entries.}
+  {A vector of $h$ nonnegative integers. Its total degree $|\alpha|$ is the sum of the entries.}
+  {}
   {sec:2.1}
 \ReaderAlias{sec:finished}{\alpha}{\beta}
 \ReaderSymbol{sec:finished}{\gamma}
   {Newton index}{Integer tuple}
-  {Each entry records the degree of a coordinate factor of a Newton basis polynomial.}
-  {Only total degrees up to $p$ enter the expansion.}
-  {eq:newton}
+  {A vector of $h$ nonnegative integers with $|\gamma|\le p$ that indexes the Newton basis polynomials.}
+  {}
+  {sec:2.3}
 \ReaderSymbol{sec:finished}{\delta}
-  {Polynomial error}{Relative tolerance}
-  {Bound the relative error in approximating the exponential on $[-2B,2B]$.}
-  {Two keys enter each cleared exponential.}
+  {Polynomial error}{Positive real}
+  {A bound for the relative error of a polynomial of degree $p$ that approximates the exponential on $[-2B,2B]$.}
+  {}
   {sec:2.1}
 \ReaderSymbol{sec:finished}{\delta_p}
   {Taylor error bound}{Positive real}
-  {The degree $p$ certificate is $e^{4B}(2B)^{p+1}/(p+1)!$.}
-  {The tied guarantee uses twice this bound.}
+  {The number $\delta_p=e^{4B}(2B)^{p+1}/(p+1)!$, a relative error that Taylor's formula permits for degree $p$ on $[-2B,2B]$.}
+  {}
   {sec:2.1}
 \ReaderSymbol{sec:finished}{x_\alpha}
   {Lattice key}{Vector}
-  {The lower bound places keys at $\alpha/p$ for positive degree.}
-  {At degree zero use the origin.}
+  {The key $x_\alpha=\alpha/p$ for $|\alpha|\le p$. For $p=0$ it is zero.}
+  {}
   {sec:2.2}
 \ReaderSymbol{sec:finished}{a_j}
   {Label probability}{Scalar function}
-  {Multiply component $j$ of the answer by $\sqrt2$ to read the tilted mass fraction of label $j$.}
-  {The anchor contributes no value.}
-  {eq:anchor}
+  {The function $a_j=\sqrt2(A_\rho)_j$ for $1\le j\le d$. At a query it is the share of the mass that belongs to the tokens with value $e_j/\sqrt2$.}
+  {}
+  {sec:2.2}
 \ReaderSymbol{sec:finished}{a_0}
   {Anchor probability}{Scalar function}
-  {Subtract the sum of the label probabilities from one.}
-  {This is the denominator in the calibration identity.}
-  {eq:anchor}
+  {The function $a_0=1-\sum_{j>0}a_j$. At a query it is the share of the mass that belongs to the anchor, the token with key and value zero.}
+  {}
+  {sec:2.2}
 \ReaderSymbol{sec:finished}{\rho_0}
   {Anchor mass}{Probability}
-  {The zero key and zero value mark a reference token.}
-  {Relative weights can be recovered against this mass.}
+  {The mass of the anchor, the token with key and value zero. The construction takes $1/2$.}
+  {}
   {eq:anchor}
 \ReaderSymbol{sec:finished}{\rho_{j,\alpha}}
   {Type mass}{Probability}
-  {The mass with label $j$ at lattice key $x_\alpha$.}
-  {Its ratio to the anchor mass is an exponential coefficient.}
+  {The total mass of the tokens with value $e_j/\sqrt2$ and key $x_\alpha$.}
+  {}
   {eq:anchor}
 \ReaderSymbol{sec:finished}{K_p}
   {Interpolation factor}{Positive real}
-  {Controls the sum of absolute coefficients from the largest sampled error.}
-  {The growth of this factor limits usable degrees.}
+  {The number $K_p=\sum_{k=0}^p(2h(1+e^{B/p})p^2/B)^k/k!$ for $p\ge1$.}
+  {}
   {eq:newton}
+\ReaderDetail{sec:finished}{K_p}{fact}
+  {For fixed $B$ and $h$, $\log K_p=p\log p+O(p)$.}
 \ReaderSymbol{sec:finished}{c_\alpha}
   {Exponential coefficient}{Scalar}
-  {Weight on the exponential associated with lattice point $\alpha$.}
-  {The interpolation estimate permits signed coefficients.}
-  {eq:newton}
+  {The real coefficient of $e^{u\cdot x_\alpha}$ in a sum over $|\alpha|\le p$.}
+  {}
+  {sec:2.3}
 \ReaderSymbol{sec:finished}{u_\beta}
   {Test query}{Vector}
-  {Sample at $B\beta/p$ to turn the exponentials into polynomial evaluations.}
-  {The query lies within the allowed ball.}
-  {eq:newton}
+  {The query $u_\beta=B\beta/p$ for $|\beta|\le p$.}
+  {}
+  {sec:2.3}
 \ReaderSymbol{sec:finished}{\eta}
   {Degree margin}{Real parameter}
-  {A fixed fraction between zero and one separates lower and upper degrees.}
-  {It can shrink after taking the accuracy limit.}
-  {thm:finished}
+  {A fixed number with $0<\eta<1$. The proof lets it tend to zero at the end.}
+  {}
+  {sec:2.4}
 \ReaderSymbol{sec:finished}{p_-}
   {Lower degree}{Integer}
-  {For the lower bound choose degree near $(1-\eta)L/\log L$.}
-  {The interpolation estimate can still distinguish missing types.}
-  {thm:finished}
+  {The degree $p_-=\lfloor(1-\eta)L/\log L\rfloor$ used for the lower bound.}
+  {}
+  {sec:2.4}
 \ReaderSymbol{sec:finished}{p_+}
   {Upper degree}{Integer}
-  {For the upper bound choose degree near $(1+\eta)L/\log L$.}
-  {The Taylor error fits within the target tolerance.}
-  {thm:finished}
+  {The degree $p_+=\lceil(1+\eta)L/\log L\rceil$ used for the upper bound.}
+  {}
+  {sec:2.4}
 \ReaderSymbol{sec:finished}{z_l}
   {Interpolation node}{Positive scalar}
-  {The node at index $l$ is $\exp(Bl/p^2)$.}
-  {Adjacent nodes differ by at least $B/p^2$.}
-  {eq:newton}
+  {The number $z_l=\exp(Bl/p^2)$ for $0\le l\le p$.}
+  {}
+  {sec:2.3}
 \ReaderAlias{sec:finished}{z_l}{z_b}
 \ReaderSymbol{sec:finished}{X_i}
   {Polynomial variable}{Indeterminate}
-  {Coordinate $i$ in the tensor Newton basis.}
-  {The factors subtract individual interpolation nodes.}
-  {eq:newton}
+  {The variable in coordinate $i$ of the Newton basis polynomials, $1\le i\le h$.}
+  {}
+  {sec:2.3}
 \ReaderSymbol{sec:finished}{t}
   {Sample bound}{Nonnegative real}
-  {At each sampled query the absolute exponential sum is at most $t$.}
-  {Multiplication by $K_p$ bounds the total absolute coefficient mass.}
-  {eq:newton}
+  {An upper bound for $\left|\sum_\alpha c_\alpha e^{u_\beta\cdot x_\alpha}\right|$ at all queries $u_\beta$.}
+  {}
+  {sec:2.3}
+\ReaderSymbol{sec:finished}{e_j}
+  {Coordinate vector}{Unit vector}
+  {Coordinate vector $j$ of $\mathbb R^d$, for $1\le j\le d$.}
+  {}
+  {sec:2.2}
 
+\ReaderSymbol{sec:finished}{c}
+  {Least anchor share}{Positive real}
+  {The number $c=1/(1+e^B)$. The share $a_0(u)$ of the anchor is at least $c$ at every query.}
+  {}
+  {sec:2.4}
 % Streaming inputs
 \ReaderUse{sec:stream}{paper-start}{N}
 \ReaderUse{sec:stream}{paper-start}{h}
@@ -330,6 +348,7 @@
 \ReaderUse{sec:stream}{sec:finished}{B}
 \ReaderUse{sec:stream}{sec:finished}{p}
 \ReaderUse{sec:stream}{sec:finished}{M_p}
+\ReaderAlias{sec:stream}{M_p}{M_{p_-}}
 \ReaderUse{sec:stream}{sec:finished}{\alpha}
 \ReaderUse{sec:stream}{sec:finished}{\delta_p}
 \ReaderUse{sec:stream}{sec:finished}{\eta}
@@ -337,176 +356,184 @@
 \ReaderUse{sec:stream}{sec:finished}{p_+}
 \ReaderSymbol{sec:stream}{Z}
   {Prefix denominator}{Scalar function}
-  {Sum the tilted prefix masses before the ending arrives.}
-  {Two alternative endings can reveal this sum.}
+  {The sum of the masses of the prefix tokens times $e^{u\cdot x}$ for their keys $x$, as a function of the query $u$. The prefix consists of all tokens before the last one.}
+  {}
   {sec:3.1}
 \ReaderSymbol{sec:stream}{V}
   {Prefix numerator}{Vector function}
-  {Sum the prefix values with their tilted masses.}
-  {Knowing the denominator and one output recovers this numerator.}
+  {The sum of the values of the prefix tokens times their masses times $e^{u\cdot x}$ for their keys $x$, as a function of the query $u$.}
+  {}
   {sec:3.1}
 \ReaderSymbol{sec:stream}{a}
-  {Alternative endings}{Values}
-  {The hypothetical last token has value $a$ or $b$ and key zero.}
-  {These two values must be distinct.}
+  {Alternative endings}{Vectors in $\mathbb R^d$}
+  {Two different values that the last token, with key zero and mass one, may have.}
+  {}
   {sec:3.1}
 \ReaderAlias{sec:stream}{a}{b}
 \ReaderSymbol{sec:stream}{\mathcal I}
   {Grid indices}{Finite set}
-  {Use nonnegative multi-indices through total degree $p$ with first coordinate below $p$.}
-  {Each index selects one node on either grid.}
+  {The set of vectors $\alpha$ of $h$ nonnegative integers with $|\alpha|\le p$ and $\alpha_1<p$.}
+  {}
   {sec:3.2}
 \ReaderSymbol{sec:stream}{n_p}
   {Grid size}{Positive integer}
-  {Each grid contains $M_p-1$ nodes.}
-  {The construction uses one copy of grid A and $d$ labelled copies of grid B.}
+  {The number $n_p=M_p-1$ of elements of $\mathcal I$, which is the number of points in each of the two grids.}
+  {}
   {sec:3.2}
+\ReaderAlias{sec:stream}{n_p}{n_{p_-}}
 \ReaderSymbol{sec:stream}{T_p}
   {Chebyshev polynomial}{Polynomial}
-  {At $\cos t$ its value is $\cos(pt)$.}
-  {The levels plus and minus one half distinguish the two grids.}
+  {The Chebyshev polynomial of degree $p$, defined by $T_p(\cos t)=\cos(pt)$.}
+  {}
   {sec:3.2}
 \ReaderSymbol{sec:stream}{s}
   {Coordinate scale}{Positive scalar}
-  {Divide each exponential increment by $e^{B/(p\sqrt h)}-1$.}
-  {The transformed key coordinates range from zero to one.}
+  {The number $s=e^{t/\sqrt h}-1$ with $t=B/p$.}
+  {}
   {sec:3.2}
 \ReaderSymbol{sec:stream}{Y}
   {Transformed key}{Vector function}
-  {Each coordinate is an exponential increment divided by $s$.}
-  {The inverse map sends grid tuples into the key ball.}
+  {The map of keys with coordinates $Y_i(x)=(e^{tx_i}-1)/s$, where $t=B/p$. It maps $[0,1/\sqrt h]^h$ onto $[0,1]^h$.}
+  {}
   {sec:3.2}
 \ReaderAlias{sec:stream}{Y}{Y_i}
 \ReaderSymbol{sec:stream}{Q}
   {Grid test}{Polynomial}
-  {A degree at most $p$ test separates the grids or identifies one point within a grid.}
-  {The proof applies these tests separately to preserve the degree budget.}
+  {One of the test polynomials of degree at most $p$ in $h$ variables. It either separates grid A from grid B, or is one at a chosen point of one grid and zero at its other points.}
+  {}
   {sec:3.2}
 \ReaderSymbol{sec:stream}{x}
   {Key argument}{Vector}
-  {The transformed coordinates send a key to a grid point.}
-  {The convolution estimate also evaluates the test at a sum of two keys.}
+  {A key, a vector in $\mathbb R^h$.}
+  {}
   {sec:3.2}
+\ReaderUse{sec:stream}{sec:finished}{u}
+\ReaderUse{sec:stream}{sec:finished}{e_j}
 \ReaderSymbol{sec:3.3}{v_j}
   {Prefix label}{Vector}
-  {Grid A carries zero and copy $j$ of grid B carries $e_j/4$.}
-  {A type specifies both a key and its label.}
+  {The values of the prefix tokens, $v_0=0$ and $v_j=e_j/4$ for $1\le j\le d$. Keys from grid A have the value $v_0$, and keys from grid B occur with each of the others.}
+  {}
   {sec:3.3}
 \ReaderAlias{sec:3.3}{v_j}{v_0,v_l,v_k}
 \ReaderSymbol{sec:3.3}{l}
   {Exceptional label}{Index}
-  {The chosen ending forces all types outside label $l$ to survive.}
-  {Different endings have different exceptional labels.}
+  {The label, $0\le l\le d$, whose types the chosen ending does not force to survive.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{k}
   {Opposite label}{Index}
-  {Use label one when $l=0$ and zero otherwise.}
-  {Its grid is opposite the exceptional grid.}
+  {The label $k=1$ if $l=0$ and $k=0$ otherwise. The keys with labels $k$ and $l$ lie on different grids.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{\tau}
   {Perturbation size}{Positive scalar}
-  {The ending moves away from the opposite label by a factor $\exp(-p\sqrt{\log(p+1)})$.}
-  {Its inverse cube sets the ending mass.}
+  {The number $\tau=\exp(-p\sqrt{\log(p+1)})$.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{H}
   {Ending mass}{Positive scalar}
-  {The last zero key has mass $\tau^{-3}$ against a unit prefix.}
-  {Rescale the successful summary to the same ending mass.}
+  {The mass $H=\tau^{-3}$ of the last token, while the prefix has total mass one.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{c}
   {Ending value}{Vector}
-  {The last value is $(1+\tau)v_l-\tau v_k$.}
-  {Both affine tests vanish at this value.}
+  {The value $c=(1+\tau)v_l-\tau v_k$ of the last token, whose key is zero.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{\lambda_j}
   {Barycentric coordinate}{Affine function}
-  {This coordinate equals one on prefix label $j$ and zero on all other labels.}
-  {The coordinates extend affinely to the ending value.}
+  {The affine function on $\mathbb R^d$ that is one at $v_j$ and zero at the other values $v_0,\ldots,v_d$.}
+  {}
   {sec:3.3}
 \ReaderAlias{sec:3.3}{\lambda_j}{\lambda_k,\lambda_l}
 \ReaderSymbol{sec:3.3}{g}
   {Prefix mass test}{Affine function}
-  {This test vanishes at the ending and is positive on every prefix label.}
-  {It bounds how much prefix mass the summary can use.}
+  {The affine function $g=1-\lambda_l/(1+\tau)$. It vanishes at $c$.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{f}
   {Label test}{Affine function}
-  {Initially reads label $k$ with a small contribution from label $l$.}
-  {For remaining ordinary labels use their barycentric coordinates.}
+  {The affine function $f=\lambda_k+\tau\lambda_l/(1+\tau)$, which vanishes at $c$. For the labels $j\notin\{k,l\}$ the proof uses $f=\lambda_j$ instead.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{\xi}
   {Accuracy margin}{Positive real}
-  {Assume the tolerance is at most $\exp(-(1+\xi)p\log p)$.}
-  {The margin stays fixed as the degree grows.}
+  {A fixed positive number with $\varepsilon\le\exp(-(1+\xi)p\log p)$.}
+  {}
   {sec:3.3}
 \ReaderSymbol{sec:3.3}{Z}
   {Original prefix}{Mass measure}
-  {Place the original prefix masses on their keys.}
-  {The prefix has unit total mass.}
-  {eq:test}
+  {The measure on keys given by the masses of the original prefix, with total mass one.}
+  {}
+  {sec:3.3}
 \ReaderSymbol{sec:3.3}{W}
   {Summary prefix}{Mass measure}
-  {Place the summary prefix weights on their keys after rescaling the ending.}
-  {The total can differ from one.}
-  {eq:test}
+  {The measure on keys given by the weights of the summary on the prefix, after the summary is rescaled so that its last token has mass $H$.}
+  {}
+  {sec:3.3}
 \ReaderSymbol{sec:3.3}{F}
   {Original test measure}{Measure}
-  {Weight original prefix masses by the affine test $f$.}
-  {The ending contributes zero.}
-  {eq:test}
+  {The measure on keys in which each original prefix mass is multiplied by $f$ at the value of its token.}
+  {}
+  {sec:3.3}
 \ReaderSymbol{sec:3.3}{G}
   {Summary test measure}{Measure}
-  {Weight the rescaled summary prefix by the same affine test $f$.}
-  {The grid test compares this measure with $F$.}
-  {eq:test}
+  {The measure on keys in which each rescaled weight of the summary on the prefix is multiplied by $f$ at the value of its token.}
+  {}
+  {sec:3.3}
 \ReaderSymbol{sec:3.3}{\widehat F}
   {Exponential transform}{Function of the query}
-  {A hat denotes integration of $e^{u\cdot x}$ against the indicated measure.}
-  {The argument $u$ is suppressed.}
-  {eq:test}
+  {The integral of $e^{u\cdot x}$ against the measure $F$, as a function of the query $u$. A hat has the same meaning on $G$, $Z$ and $W$.}
+  {}
+  {sec:3.3}
 
 \ReaderAlias{sec:3.3}{\widehat F}{\widehat G,\widehat Z,\widehat W}
 \ReaderUse{sec:3.4}{sec:3.3}{\xi}
 \ReaderUse{sec:3.4}{sec:3.3}{\tau}
 \ReaderSymbol{sec:3.4}{r}
   {Prefix types}{Positive integer}
-  {At the lower degree each of the $d+1$ labels carries a full grid.}
-  {Equal masses are implemented by repeating each type.}
+  {The number $r=(d+1)n_{p_-}$ of types in the prefix.}
+  {}
   {sec:3.4}
 \ReaderSymbol{sec:3.4}{H_0}
   {Target ending mass}{Positive real}
-  {The reference mass is $\tau^{-3}$ at the lower degree.}
-  {Integer replication may produce a heavier ending.}
+  {The number $H_0=\tau^{-3}$ with $\tau$ taken at the degree $p_-$.}
+  {}
   {sec:3.4}
 \ReaderSymbol{sec:3.4}{H}
   {Realized ending mass}{Positive real}
-  {Divide the number of suffix copies by the number of prefix copies.}
-  {This ratio lies between $H_0$ and $2H_0+1$.}
+  {The total mass $H=N/(rb)-1$ of the suffix tokens after the prefix is normalized to mass one. It lies between $H_0$ and $2H_0+1$.}
+  {}
   {sec:3.4}
 \ReaderSymbol{sec:3.4}{b}
-  {Copies per type}{Integer}
-  {Each prefix type occurs $b$ times before the suffix begins.}
-  {The stated length assumption ensures positive multiplicity.}
+  {Copies per type}{Positive integer}
+  {The number $b=\lfloor N/(r(1+H_0))\rfloor$ of copies of each prefix type.}
+  {}
   {sec:3.4}
 \ReaderSymbol{sec:3.5}{c}
-  {Scaled special value}{Vector}
-  {In this heavy ending example the scaled value is $(2,-1,0)$ after relabelling.}
-  {The actual token has value $c/3$ and mass eighteen.}
+  {Scaled special value}{Vector in $\mathbb R^3$}
+  {The vector $(2,-1,0)$ after relabelling. The last token has the value $c/3$ and mass $18$.}
+  {}
   {sec:3.5}
 \ReaderSymbol{sec:3.5}{t}
   {Pair mass}{Positive scalar}
-  {The two signs contribute $e^u+e^{-u}$.}
-  {Here the query range gives $2\le t\le5/2$.}
+  {The number $t=e^u+e^{-u}$, with $2\le t\le5/2$.}
+  {}
   {sec:3.5}
 \ReaderSymbol{sec:3.5}{u}
   {Query}{Scalar}
-  {The heavy ending example permits absolute query at most $\log 2$.}
-  {The error tolerance is $1/240$.}
+  {A real query with $|u|\le\log2$.}
+  {}
   {sec:3.5}
 \ReaderSymbol{sec:3.5}{w}
   {Special probability}{Scalar}
-  {Normalized mass of the special token at query zero.}
-  {Success forces it above one half.}
+  {The weight of the special token after the weights of the summary at the query zero are normalized to sum to one.}
+  {}
+  {sec:3.5}
+\ReaderSymbol{sec:3.5}{e_i}
+  {Coordinate vector}{Unit vector}
+  {Coordinate vector $i$ of $\mathbb R^3$, for $i=0,1,2$. Both tokens of pair $i$ have the value $e_i/3$.}
+  {}
   {sec:3.5}
 
 % Exact construction and audit example
@@ -519,80 +546,124 @@
 \ReaderUse{sec:cost}{sec:finished}{\alpha}
 \ReaderUse{sec:cost}{sec:finished}{x_i}
 \ReaderSymbol{sec:cost}{b}
-  {Input precision}{Bit count}
-  {Each dyadic input uses at most $b$ bits each for its integer and fractional parts.}
-  {Signs are counted separately.}
+  {Input precision}{Positive integer}
+  {A bound for the number of bits in the integer part and in the fractional part of each input number, apart from signs.}
+  {}
   {thm:bits}
 \ReaderSymbol{sec:cost}{r}
-  {Survivors}{Integer}
-  {The surviving columns are linearly independent.}
-  {Solving on $r$ independent rows recovers their positive weights.}
-  {thm:bits}
+  {Survivors}{Positive integer}
+  {The number of columns that remain after a reduction. These columns are linearly independent.}
+  {}
+  {proof-thm:bits}
 \ReaderSymbol{sec:4.1}{x_i}
   {Record score}{Scalar}
-  {In the worked example record $i$ has score $(2i+1-N)/N$.}
-  {The final bound allows arbitrary grid scores between minus one and one.}
+  {The score of record $i$, $x_i=(2i+1-N)/N$ for $0\le i<N$. The last paragraphs allow any scores in $[-1,1]$ that are multiples of $1/Q$.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{v_i}
-  {Dispute flag}{Binary value}
-  {A one marks disputed support in the retrieval log.}
-  {The weighted mean gives the flagged share.}
+  {Dispute flag}{Zero or one}
+  {The flag of record $i$. It is one if the support of the record for the claim is disputed and zero otherwise.}
+  {}
   {sec:4.1}
 \ReaderAlias{sec:4.1}{v_i}{v_j}
 \ReaderSymbol{sec:4.1}{u}
   {Slider position}{Real number}
-  {Increasing the query boosts records with higher scores.}
-  {The slider runs from minus one half to plus one half.}
+  {The query, a real number with $|u|\le1/2$. Larger values give more weight to higher scores.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{A}
   {Flagged share}{Scalar function}
-  {The total tilted mass on disputed records divided by all tilted mass.}
-  {The full log supplies the reference answer.}
+  {The flagged share $A(u)$, the sum of $e^{ux_i}$ over flagged records divided by the sum over all records.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{Q}
   {Fixed point denominator}{Integer}
-  {The arithmetic grid has spacing $1/Q$ with $Q=2^{28}$.}
-  {Round to nearest with ties to even.}
+  {The number $Q=2^{28}$. Numbers are rounded to multiples of $1/Q$.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{F}
   {Weighted flag average}{Scalar function}
-  {Divide the flagged mass by the total mass.}
-  {The comparison permits unnormalized nonnegative weights with positive total.}
+  {For nonnegative masses $a_j$ with positive total, the weighted mean $F(a)=\sum_jv_ja_j/\sum_ja_j$ of the flags.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{a}
-  {Mass vector or rounding bound}{Local notation}
-  {In $F(a)$ the argument is a vector of nonnegative masses.}
-  {In the later power sum calculation $a=1/(2Q)$ bounds one rounding error.}
+  {Mass vector or rounding bound}{Vector or positive real}
+  {In $F(a)$, a vector of nonnegative masses $a_j$ with positive total. In the paragraph on returning only the share, the number $a=1/(2Q)$.}
+  {}
   {sec:4.1}
+\ReaderAlias{sec:4.1}{a}{a_j}
 \ReaderSymbol{sec:4.1}{b}
   {Perturbed weights}{Mass vector}
-  {Compare these weights with $a$ in the weighted flag average.}
-  {Both totals must be positive.}
+  {A second vector of nonnegative masses $b_j$ with positive total, compared with $a$.}
+  {}
   {sec:4.1}
+\ReaderAlias{sec:4.1}{b}{b_j}
 \ReaderSymbol{sec:4.1}{k}
   {Power index}{Integer}
-  {Form the power of degree $k$ by successive rounded products.}
-  {The power sum comparison goes through degree seven.}
+  {The degree of a power sum, $0\le k\le7$.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{E}
   {Average error}{Upper bound}
-  {Each of the two average approximations incurs at most this much error.}
-  {A separate ratio estimate accounts for division and final rounding.}
+  {The number $E=8a+2/(256\cdot8!)$ with $a=1/(2Q)$. It bounds the error of each of the two averages.}
+  {}
   {sec:4.1}
 \ReaderSymbol{sec:4.1}{q}
   {Raw flagged fraction}{Probability}
-  {The fraction of flagged records under the original unit masses.}
-  {Matching the answer at zero preserves it before rounding.}
+  {The fraction of flagged records in the log, all with mass one. In the example $q\le9/128$.}
+  {}
+  {sec:4.1}
+\ReaderSymbol{sec:4.1}{T_8}
+  {Chebyshev polynomials}{Polynomials}
+  {The Chebyshev polynomials $T_8$ and $T_7$ of degrees eight and seven, with $T_p(\cos t)=\cos(pt)$.}
+  {}
   {sec:4.1}
 
 \ReaderSymbol{proof-thm:seven-tokens}{x}
   {Test argument}{Three-dimensional vector}
-  {The two linear tests read coordinates of a value vector $x$ indexed from zero.}
-  {Both tests vanish on the exceptional value $c$.}
-  {thm:seven-tokens}
+  {Any vector in $\mathbb R^3$, the argument of the linear forms $f$ and $g$.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderSymbol{proof-thm:seven-tokens}{x_0}
-  {Test coordinate}{Real number}
-  {The first test reads $x_2$. The second takes the weighted average $(19x_0+20x_1)/39$.}
-  {The coordinates are indexed from zero.}
-  {thm:seven-tokens}
+  {Test coordinate}{Real numbers}
+  {The coordinates $x_0,x_1,x_2$ of a vector $x$ in $\mathbb R^3$, numbered from zero.}
+  {}
+  {proof-thm:seven-tokens}
 \ReaderAlias{proof-thm:seven-tokens}{x_0}{x_1,x_2}
+\ReaderSymbol{sec:3.2}{t}
+  {Coordinate rate}{Positive real}
+  {The number $t=B/p$. In the definition of $T_p$ it is any real angle instead.}
+  {}
+  {sec:3.2}
+\ReaderSymbol{sec:3.2}{p}
+  {Degree of the grids}{Positive integer}
+  {The degree $p\ge1$ that fixes the two grids. All test polynomials have degree at most $p$.}
+  {}
+  {sec:3.2}
+\ReaderAlias{sec:4.1}{T_8}{T_7}
+\ReaderUse{sec:3.3}{sec:3.2}{p}
+\ReaderUse{sec:3.5}{proof-thm:seven-tokens}{x_0}
+
+\ReaderSymbol{sec:2.2}{x}{Interpolation argument}{Vector}
+  {The variable in $\mathbb R^h$ at which the lattice interpolation polynomials are evaluated, with $x_l$ its coordinate of index $l$.}
+  {}{sec:2.2}
+\ReaderAlias{sec:2.2}{x}{x_l}
+\ReaderSymbol{sec:2.3}{z}{Polynomial argument}{Vector}
+  {The tuple of $h$ variables in $\sum_\alpha c_\alpha z^\alpha$, evaluated at $(z_{\beta_i})_i$.}
+  {}{sec:2.3}
+\ReaderSymbol{sec:2.4}{C_{B,d}}{Ratio error constant}{Positive real number}
+  {A constant depending only on $B,d$ bounding the error in each anchor ratio by $C_{B,d}\varepsilon$ when $\varepsilon<c/(2\sqrt{2d})$.}
+  {}{sec:2.4}
+\ReaderSymbol{sec:3.2}{y}{First grid coordinate}{Real number}
+  {The variable in $[0,1]$ whose roots of $T_p(2y-1)=1/2$ or $-1/2$ give the first coordinates of grids A or B, respectively.}
+  {}{sec:3.2}
+\ReaderSymbol{sec:3.3}{C_d}{Affine test error constant}{Positive real number}
+  {A constant depending only on $d$ bounding the error in the affine test average by $C_d\varepsilon$ on success.}
+  {}{sec:3.3}
+
+\ReaderSymbol{sec:2.3}{z_{\beta_i}}{Interpolation node at a query index}{Positive real number}
+  {The scalar node $z_l=\exp(Bl/p^2)$ at $l=\beta_i$, giving coordinate $i$ of the tuple where the polynomial is evaluated.}
+  {}{sec:2.3}
+\ReaderSymbol{sec:3.2}{y_1}{First coordinate of a grid point}{Real number}
+  {The first coordinate of the selected tuple in $[0,1]^h$. It is a root of $T_p(2y-1)=1/2$ on grid A or $T_p(2y-1)=-1/2$ on grid B.}
+  {}{sec:3.2}

@@ -20,15 +20,18 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
 \widowpenalty=9000\clubpenalty=9000\raggedbottom
+\input{reader-annotations}
+\title{Sharp Support Bounds for Offline and Streaming Softmax Attention}
+\renewenvironment{abstract}{\textbf{Abstract.}}{}
 \author{Tavis Rudd}
 \date{December 2026}
+\makeatletter
+\renewcommand{\maketitle}{{\color{ink}\sffamily\bfseries\fontsize{27}{31}\selectfont\@title\par}\smallskip
+{\sffamily\@author\quad\@date\par}\medskip}
+\makeatother
 \begin{document}
-{\color{ink}\sffamily\bfseries\fontsize{27}{31}\selectfont
-Sharp Support Bounds for Offline and Streaming Softmax Attention\par}
-\smallskip
-{\sffamily Tavis Rudd\quad December 2026\par}
-\medskip
-\textbf{Abstract.}
+\maketitle
+\begin{abstract}
 How many original key--value pairs must remain available to approximate
 softmax attention uniformly over a ball of queries? We prove sharp
 asymptotic bounds for two costs. Offline we count the pairs in the
@@ -47,6 +50,8 @@ final arrival can expose the normalizing sum, even when the algorithm
 remembers the entire history and chooses the weights at the end.
 When values equal keys and diameter two is allowed, both costs
 are asymptotic to $\min(N,R)$.
+
+\end{abstract}
 
 \subsection*{What does a slot buy?}
 
