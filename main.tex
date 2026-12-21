@@ -1,34 +1,25 @@
 \pdftrailerid{}
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=29mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage{newtxtext,newtxmath}
-\usepackage[margin=26mm,headheight=15pt,headsep=9mm,footskip=14mm]{geometry}
-\usepackage{microtype,xcolor,fancyhdr,titlesec}
-\definecolor{sea}{HTML}{00665E}
-\definecolor{ink}{HTML}{152B41}
-\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,pdfauthor={Tavis Rudd},pdftitle={Sharp Support Bounds for Offline and Streaming Softmax Attention}]{hyperref}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\small\color{ink}ATTENTION SUBSETS}
-\fancyhead[R]{\sffamily\small\color{sea}SOFTMAX ATTENTION}
-\fancyfoot[L]{\sffamily\small December 2026}
-\fancyfoot[R]{\sffamily\small\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\titleformat{\section}{\color{ink}\sffamily\bfseries\LARGE}{\color{sea}\thesection}{.65em}{}
-\titleformat{\subsection}{\color{sea}\sffamily\bfseries\large}{}{0pt}{}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
-\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt}
-\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Tavis Rudd},pdftitle={Sharp Support Bounds for Offline and Streaming Softmax Attention}}
+
+\numberwithin{equation}{section}
 \input{reader-annotations}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
 \title{Sharp Support Bounds for Offline and Streaming Softmax Attention}
-\renewenvironment{abstract}{\textbf{Abstract.}}{}
 \author{Tavis Rudd}
 \date{December 2026}
-\makeatletter
-\renewcommand{\maketitle}{{\color{ink}\sffamily\bfseries\fontsize{27}{31}\selectfont\@title\par}\smallskip
-{\sffamily\@author\quad\@date\par}\medskip}
-\makeatother
+
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -97,12 +88,14 @@ cost less than preserving both sums separately. Does the possibility
 of one more arrival force us to pay for both, even if we can choose
 different weights for every ending?
 
-\clearpage\input{game}
-\clearpage\input{finished}
-\clearpage\input{stream}
-\clearpage\input{construction}
+\input{game}
+\input{finished}
+\input{stream}
+\clearpage
+\input{construction}
 \input{disclosure}
-\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\clearpage
+\begin{thebibliography}{9}
 \bibitem{bt} Christian Bayer and Josef Teichmann.
 \href{https://arxiv.org/abs/math/0502473v2}{The proof of Tchakaloff's theorem}.
 Corollary 2.
